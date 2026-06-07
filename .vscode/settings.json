@@ -1,0 +1,56 @@
+{
+  // ---- LaTeX Workshop: сборка под pdflatex + biber (как в твоей преамбуле) ----
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.recipe.default": "pdflatex ▶ biber ▶ pdflatex ×2",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "pdflatex ▶ biber ▶ pdflatex ×2",
+      "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"]
+    },
+    {
+      "name": "pdflatex (быстрый, без библиографии)",
+      "tools": ["pdflatex"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "biber",
+      "command": "biber",
+      "args": ["--output-directory=%OUTDIR%", "%DOCFILE%"],
+      "env": {}
+    }
+  ],
+  // Автосборка при сохранении, превью сбоку
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  // Чистка вспомогательных файлов
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux", "*.bbl", "*.bcf", "*.blg", "*.idx", "*.ind", "*.lof", "*.lot",
+    "*.out", "*.toc", "*.acn", "*.acr", "*.alg", "*.glg", "*.glo", "*.gls",
+    "*.fls", "*.log", "*.fdb_latexmk", "*.snm", "*.nav", "*.run.xml", "*.synctex.gz"
+  ],
+  // Чтобы PATH с /Library/TeX/texbin подхватывался (MacTeX)
+  "latex-workshop.latex.search.rootFiles.include": ["coursework.tex"],
+
+  // ---- Текст: переносы, орфография, читаемость ----
+  "[latex]": {
+    "editor.wordWrap": "on",
+    "editor.wrappingIndent": "same",
+    "editor.quickSuggestions": { "comments": false, "strings": false, "other": false }
+  },
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1500
+}

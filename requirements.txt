@@ -1,0 +1,13 @@
+# Практическая часть: данные, RL, бэктесты
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+yfinance              # загрузка котировок (фьючерсы/индексы/акции)
+gymnasium             # среда для RL
+stable-baselines3     # PPO, DQN и др. готовые RL-алгоритмы
+torch                 # бэкенд для нейросетей
+quantstats            # метрики портфеля (Sharpe, Calmar и пр.)
+jupyter
+ipykernel
